@@ -1,19 +1,29 @@
-import React from 'react'
-import { SocialArray } from '@/constants'
-import Image from 'next/image'
+import Image from "next/image";
+import { socials } from "@/constants";
+import Artwork from "./Artwork";
+import Category from "./Category";
 
-const Contact = () => {
+export default function Contact() {
   return (
-     <section id="socials "className='flex flex-col   gap- m-[40px] w-[90%] max-w-[95vw] rounded-[15px] bg-[#FFFEFD] p-5 pt-6  border-2 border-zinc-200'>
-      <h3 className='font-semibold bg-clip-text bg-gradient-to-tl from-blue-600 to-violet-600 text-transparent text-2xl'> Socials</h3>
-      <div className='flex justify-around items-center gap-4w pt-5'>
-         {SocialArray.map((item,i)=>(
-            <a key={i} href={item.link} target="_blank"><span ><Image className="rounded-[100px]"src={item.icon} alt="icon" height={40} width={40}/></span></a>
-         ))}
-      </div>
-
-     </section>
-  )
+    <Category title="Social" artwork={<Artwork type="social" />} compact>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {socials.map(({ name, icon, link }) => (
+          <li key={name}>
+            {link ? (
+              <a href={link} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border p-3 hover:bg-violet-50">
+                <Image src={icon} alt="" height={32} width={32} />
+                {name}
+              </a>
+            ) : (
+              <span className="flex items-center gap-3 p-3 text-gray-500">
+                <Image src={icon} alt="" height={32} width={32} />
+                {name}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Category>
+  );
 }
-
-export default Contact

@@ -1,27 +1,26 @@
-import React from 'react'
-import Skills from './Skills'
-import Image from 'next/image'
-import Aboutpic from '/public/2.jpg'
+import Image from "next/image";
+import aboutImage from "@/public/2.jpg";
 
-const About = () => {
+export default function About() {
   return (
-    <section id="about" className='flex justify-evenly flex-row-reverse gap-1 mt-[40px] w-[90%] max-w-[95vw] rounded-[15px] bg-[#FFFEFD] p-5 pt-6  border-2 border-zinc-200'>
-       <div className='lg:max-w-[40vw] flex flex-col justify-start md:max-w-[30vw]'>
-        <h3 className="font-semibold text-2xl bg-clip-text bg-gradient-to-tl from-blue-600 to-violet-600 text-transparent font-Poppins">About Me</h3>
-        <p className="lg:text-[20px] text-[16px] mt-6 text-gray-800 font-Poppins">Hey, I’m a 21-year-old web developer and data anaylst who’s really passionate about creating great digital experiences. I’m skilled in React.js and python, and I love building apps that work smoothly across web. I’m always curious about how things work and love diving into new technologies to see how they can make projects better, faster, or more fun to use..</p>
-        {/* <p className="lg:text-[20px] text-[16px] mt-6 text-gray-800 max-sm:hidden font-Poppins">Whether it's optimizing a web app or building a mobile experience, I enjoy the challenge of turning ideas into real, functional solutions. I’m always looking for ways to improve and push the boundaries of what can be done with the tools we have today.
-
-</p> */}
-        <div className='flex gap-4 py-4 justify-start text-[16px]'>
-        <a href="#" className="text-[#5865f2] hover:text-[#6300f7] font-Poppins">#webdeveloper</a>
-        <a href="#" className="text-[#5865f2] hover:text-[#6300f7] font-Poppins">#dataanaylst</a>
+    <section id="about" className="portfolio-section flex-row-reverse justify-evenly">
+      <div className="flex flex-col font-Poppins md:max-w-[30vw] lg:max-w-[40vw]">
+        <h2 className="section-title">About Me</h2>
+        <p className="mt-6 text-[16px] text-gray-800 lg:text-[20px]">
+          Hey, I’m Ullas. I build websites, mobile apps, and games. I’m the kind of
+          developer who’ll spend an afternoon tweaking a button in React, a swipe in
+          React Native, or a jump in Unreal Engine 5 until it feels just right.
+          Especially the jump.
+        </p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 py-4 text-base text-[#5865f2]">
+          <span>#webdev</span>
+          <span>#appdev</span>
+          <span>#gamedev</span>
         </div>
-        </div>
-        <div className='max-sm:hidden max-md:hidden'>
-            <Image src={Aboutpic} alt='about' height={400} className="rounded-[23px]"/>
-        </div>
+      </div>
+      <div className="max-md:hidden">
+        <Image src={aboutImage} alt="" height={400} className="rounded-[23px]" />
+      </div>
     </section>
-  )
+  );
 }
-
-export default About

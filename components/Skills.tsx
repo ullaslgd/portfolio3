@@ -1,68 +1,37 @@
-import React from 'react'
-import { SkillsArray  } from '../constants/index';
-import skillspic from '/public/skillspic.jpg'
+import Image from "next/image";
+import { skillGroups } from "@/constants";
+import Artwork from "./Artwork";
+import Category from "./Category";
 
-
-import Image from 'next/image';
-
-const Skills = () => {
+export default function Skills() {
   return (
-    <section id="skills "className='flex justify-evenly  gap-1 mt-[40px] w-[90%] max-w-[95vw] rounded-[15px] bg-[#FFFEFD] p-5 pt-6  border-2 border-zinc-200'>
-        <div className='lg:max-w-[40vw] flex flex-col'>
-            <h3 className="font-Poppins font-semibold text-2xl bg-clip-text bg-gradient-to-tl from-blue-600 to-violet-600 text-transparent mb-3">Skill Set</h3>
-        <div className="pt-4 flex gap-2 flex-wrap ">
-            <h5 className="flex items-center justify-center text-[18px] lg:text-[20px] font-Poppins">Frontend --</h5>
-            {SkillsArray[0].map((skill, index) => (
-
-                <span key={index} className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px] lg:text-[16px] mx-1 my-[8px] bg-[#6a748020] rounded-[4px] font-Poppins">
-                <img width={20} height={20} src={skill.icon} />
-              {skill.skillName}</span>
-            ))}
-
-        </div>
-        <div className="pt-4 flex gap-2 flex-wrap">
-            <h5  className="flex gap-2  justify-center items-center text-[18px] lg:text-[20px] font-Poppins" >Backend --</h5>
-            {SkillsArray[1].map((skill, index) => (
-                <span  className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px]  lg:text-[16px] mx-1 my-[6px] bg-[#6a748020] rounded-[4px] font-Poppins" key={index}> <img width={20} height={20} src={skill.icon} /> {skill.skillName}</span>
-            ))}
-        </div>
-        <div className="pt-4  gap-2 flex flex-wrap">
-            <h5  className="flex items-center justify-center text-[18px] lg:text-[20px] font-Poppins" >Mobile Apps --</h5>
-            {SkillsArray[4].map((skill, index) => (
-                <span  className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px]  lg:text-[16px] mx-1 my-[6px] bg-[#6a748020] rounded-[4px] font-Poppins" key={index}><img width={20} height={20} src={skill.icon} />{skill.skillName}</span>
-            ))}
-        </div>
-        <div className="pt-4 gap-2 flex flex-wrap">
-            <h5  className="flex items-center justify-center text-[18px] lg:text-[20px] font-Poppins" >DevOps --</h5>
-            {SkillsArray[3].map((skill, index) => (
-                <span  className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px]  lg:text-[16px] mx-1 my-[6px] bg-[#6a748020] rounded-[4px] font-Poppins" key={index}><img width={20} height={20} src={skill.icon} />{skill.skillName}</span>
-            ))}
-        </div>
-
-        <div className="pt-4 flex gap-2 flex-wrap">
-            <h5  className="flex items-center justify-center text-[18px] lg:text-[20px] font-Poppins">Game --</h5>
-            {SkillsArray[2].map((skill, index) => (
-                <span  className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px] lg:text-[16px] mx-1 my-[6px] bg-[#6a748020] rounded-[4px] font-Poppins" key={index}><img width={20} height={20} src={skill.icon} />{skill.skillName}</span>
-            ))}
-        </div>
-
-        <div className="pt-4 flex gap-2 flex-wrap">
-            <h5  className="flex items-center justify-center text-[18px] lg:text-[20px] font-Poppins">Data Analysis --</h5>
-            {SkillsArray[5].map((skill, index) => (
-                <span  className=" flex gap-2 items-center p-[3px] px-[10px] text-[13px] lg:text-[16px] mx-1 my-[6px] bg-[#6a748020] rounded-[4px] font-Poppins" key={index}><img width={20} height={20} src={skill.icon} />{skill.skillName}</span>
-            ))}
-        </div>
-        </div>
-        <div className='max-sm:hidden max-md:hidden flex justify-self-end items-center'>
-            <Image src={skillspic} alt='' height={400}  className="rounded-[23px]" />
-
-
-
-        </div>
-
-
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="portfolio-section flex-col gap-3 p-3 font-Poppins"
+    >
+      <h2 id="skills-title" className="section-title">Technical Skills</h2>
+      <div className="grid gap-2 md:grid-cols-2 md:[&>button:last-of-type]:col-span-2">
+        {skillGroups.map(({ category, skills, artwork }) => (
+          <Category key={category} title={category} artwork={<Artwork type={artwork} />}>
+            <ul className="flex flex-wrap gap-3">
+              {skills.map(({ name, icon }) => (
+                <li key={name} className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-2">
+                  <Image
+                    src={icon}
+                    alt=""
+                    width={22}
+                    height={22}
+                    unoptimized
+                    className={icon === "/lore.svg" ? "invert" : undefined}
+                  />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </Category>
+        ))}
+      </div>
     </section>
-  )
+  );
 }
-
-export default Skills
